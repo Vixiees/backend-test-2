@@ -12,6 +12,7 @@ class Reservation < ApplicationRecord
   validate :maximum_duration
   validate :within_business_hours
   validate :active_reservation_limit
+  validate :advance_cancellation
 
   private
 
@@ -63,6 +64,19 @@ class Reservation < ApplicationRecord
 
     if active_count >= 3
       errors.add(:base, "You cannot have more than 3 active reservations")
+    end
+  end
+
+  def advance_cancellation
+    return unless cancelled_at_changed? && cancelled_at.present?
+    return if user&.is_admin?
+    return if starts_at.blank?
+
+    time_until_start = starts_at - cancelled_at
+
+    if time_until_start < 60.minutes
+      errors.add(:cancelled_at, "Reservation must be cancelled at least 60 " \
+        "minutes before start time")
     end
   end
 end
