@@ -13,6 +13,7 @@ class Reservation < ApplicationRecord
   validate :within_business_hours
   validate :active_reservation_limit
   validate :advance_cancellation
+  validate :validate_recurring
 
   private
 
@@ -78,5 +79,10 @@ class Reservation < ApplicationRecord
       errors.add(:cancelled_at, "Reservation must be cancelled at least 60 " \
         "minutes before start time")
     end
+  end
+
+  def validate_recurring
+    errors.add(:recurring_until, "must be after start date") \
+      if recurring_until < ends_.to_date
   end
 end
