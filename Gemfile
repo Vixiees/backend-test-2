@@ -51,3 +51,5 @@ group :development, :test do
   gem "shoulda-matchers"
   gem "faker"
 end
+
+gem 'awesome_print', '~> 1.8'
