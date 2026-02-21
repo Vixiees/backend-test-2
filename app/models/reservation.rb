@@ -2,10 +2,15 @@ class Reservation < ApplicationRecord
   belongs_to :room
   belongs_to :user
 
+  enum recurring: { daily: 'daily', weekly: 'weekly' }
+
   validates :room, presence: true
   validates :user, presence: true
+  validates :title, length: { maximum: 100 }
   validates :starts_at, presence: true
   validates :ends_at, presence: true
+  validates :recurring_until, presence: true
+  validates :cancelled_at, presence: true
 
   validate :ends_after_starts
   validate :no_overlapping_active_reservations
