@@ -7,4 +7,15 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  namespace :api do
+    namespace :v1 do
+      resources :users, only: [:index, :show, :create]
+
+      resources :rooms, only: [:index, :show, :create]
+      get 'rooms/:id/availability', to: 'rooms#availability'
+
+      resources :reservations, only: [:index, :show, :create]
+      patch 'reservations/:id/cancel', to: 'reservations#cancel'
+    end
+  end
 end
